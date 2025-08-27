@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title>Physics Drawing - Mobile</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/planck@latest/dist/planck.min.js"></script>
+    <script src="https://unpkg.com/ml5@latest/dist/ml5.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Small webcam preview for pose tracking -->
+    <div id="posePreview" style="
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      width: 160px;
+      z-index: 8888;
+      display: none;
+    ">
+      <!-- Instructions -->
+      <div style="
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 8px;
+        border-radius: 8px 8px 0 0;
+        font-size: 10px;
+        line-height: 1.2;
+        text-align: center;
+        font-family: Arial, sans-serif;
+      ">
+        🎯 <strong>Two-Hand Control</strong><br>
+        👈 <strong>Left hand:</strong> Hold still 0.5sec = Point/Grab<br>
+        � In grab mode: Timer only works on objects<br>
+        �🚀 Move left fast while grabbing = Throw<br>
+        👉 <strong>Right hand:</strong> Above shoulder = Draw mode<br>
+        ⬇️ Right below shoulder = Grab mode
+      </div>
+      
+      <!-- Video preview -->
+      <video id="webcamVideo" style="
+        width: 160px;
+        height: 120px;
+        border: 2px solid #00aa00;
+        border-radius: 0 0 8px 8px;
+        background: black;
+        transform: scaleX(-1);
+        display: block;
+      " autoplay playsinline muted></video>
+    </div>
+    
+    <!-- HTML buttons for iOS device motion permission - positioned for mobile touch -->
+    <button id="webcamButton" style="
+      position: fixed; 
+      top: 10px; 
+      right: 190px; 
+      width: 80px; 
+      height: 40px; 
+      z-index: 9999; 
+      background: rgba(0,150,0,0.9); 
+      color: white; 
+      border-radius: 8px; 
+      font-size: 11px; 
+      border: none;
+      font-weight: bold;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    ">POSE OFF</button>
+    
+    <button id="gyroButton" style="
+      position: fixed; 
+      top: 10px; 
+      right: 100px; 
+      width: 80px; 
+      height: 40px; 
+      z-index: 9999; 
+      background: rgba(200,0,0,0.9); 
+      color: white; 
+      border-radius: 8px; 
+      font-size: 11px; 
+      border: none;
+      font-weight: bold;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    ">GYRO OFF</button>
+    
+    <button id="shakeButton" style="
+      position: fixed; 
+      top: 10px; 
+      right: 10px; 
+      width: 80px; 
+      height: 40px; 
+      z-index: 9999; 
+      background: rgba(100,150,255,0.9); 
+      color: white; 
+      border: none; 
+      border-radius: 8px; 
+      font-size: 11px; 
+      font-weight: bold;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    ">SHAKE</button>
+    
+    <script src="sketch_planck.js"></script>
+  </body>
+</html>

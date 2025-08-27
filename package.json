@@ -1,0 +1,14 @@
+{
+  "name": "gmss-physics-app",
+  "version": "1.0.0",
+  "description": "Physics drawing app with device motion",
+  "main": "https-server.js",
+  "scripts": {
+    "start": "node https-server.js",
+    "dev": "node https-server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "https": "^1.0.0"
+  }
+}

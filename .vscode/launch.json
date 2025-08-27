@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch HTTPS Server",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/https-server.js",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "restart": true
+        }
+    ]
+}
